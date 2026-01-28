@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class ProjectMember extends Model
+{
+    use HasFactory;
+
+    protected $table = 'project_members';
+
+    protected $fillable = [
+        'project_id',
+        'user_id',
+        'role',
+    ];
+
+    protected $casts = [
+        'permissions' => 'array',
+    ];
+
+    public function project(): BelongsTo
+    {
+        return $this->belongsTo(Project::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function getDisplayNameAttribute(): string
+    {
+        return $this->user->full_name . ' (' . ucfirst($this->role) . ')';
+    }
+}
